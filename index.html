@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jinesh Patel | Resume Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="gameCanvas" aria-label="Resume runner game"></canvas>
+
+      <section class="hud" aria-label="Game status">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Jinesh Patel</strong>
+            <span>Resume Runner</span>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <span id="distanceLabel">0m</span>
+          <span id="unlockLabel">0/7</span>
+        </div>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game" title="Pause">II</button>
+      </section>
+
+      <div id="unlockNotice" class="unlock-notice" role="status" aria-live="polite"></div>
+
+      <section id="introPanel" class="overlay is-visible">
+        <div class="panel intro">
+          <p class="kicker">Interactive resume game</p>
+          <h1>Run through the city. Unlock the resume.</h1>
+          <p>
+            Collect neon resume chips, dodge alley blockers, and pause after each
+            unlock to inspect the sections you have revealed so far.
+          </p>
+          <div class="controls-grid" aria-label="Controls">
+            <span>Move</span><strong>Arrow keys / A D</strong>
+            <span>Jump</span><strong>Space / W</strong>
+            <span>Slide</span><strong>S / Down</strong>
+            <span>Pause</span><strong>P</strong>
+          </div>
+          <button id="startButton" class="primary-button" type="button">Start Run</button>
+        </div>
+      </section>
+
+      <section id="resumePanel" class="resume-drawer" aria-live="polite">
+        <div class="resume-head">
+          <div>
+            <p class="kicker">Unlocked resume</p>
+            <h2 id="resumeTitle">Progress</h2>
+          </div>
+          <div class="resume-actions">
+            <a class="ghost-button" href="https://github.com/jinesh9810-dotcom">GitHub</a>
+            <a class="ghost-button" href="https://www.linkedin.com/in/jinesh-patel-600447287/">LinkedIn</a>
+            <a class="ghost-button" href="assets/Main_RESUME.pdf?v=20260526" target="_blank" rel="noreferrer">Open PDF</a>
+            <button id="resumeCloseButton" class="icon-button" type="button" aria-label="Close resume" title="Close">X</button>
+          </div>
+        </div>
+        <div id="resumeContent" class="resume-content"></div>
+      </section>
+
+      <section id="gameOverPanel" class="overlay">
+        <div class="panel">
+          <p class="kicker">Run complete</p>
+          <h2 id="endTitle">Resume unlocked</h2>
+          <p id="endCopy"></p>
+          <div class="button-row">
+            <button id="viewResumeButton" class="primary-button" type="button">View Resume</button>
+            <button id="restartButton" class="secondary-button" type="button">Run Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
